@@ -15,7 +15,7 @@
   </property>
   <property name="styleSheet">
    <string notr="true">QWidget {
-    background-color: white;
+    background-color: rgb(86, 86, 86);
     font-family: Times New Roman;
     font-size: 14px;
 }
@@ -36,7 +36,7 @@ QPushButton:disabled {
 }
 
 QTableWidget {
-    background-color: white;
+    background-color: rgb(86, 86, 86);
 }
 </string>
   </property>

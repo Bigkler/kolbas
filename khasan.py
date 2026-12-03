@@ -14,7 +14,7 @@ class Ui_MainWindow(object):
         MainWindow.setObjectName("MainWindow")
         MainWindow.resize(685, 552)
         MainWindow.setStyleSheet("QWidget {\n"
-"    background-color: white;\n"
+"    background-color: rgb(86, 86, 86);\n"
 "    font-family: Times New Roman;\n"
 "    font-size: 14px;\n"
 "}\n"
@@ -35,7 +35,7 @@ class Ui_MainWindow(object):
 "}\n"
 "\n"
 "QTableWidget {\n"
-"    background-color: white;\n"
+"    background-color: rgb(86, 86, 86);\n"
 "}\n"
 "")
         self.centralwidget = QtWidgets.QWidget(parent=MainWindow)
