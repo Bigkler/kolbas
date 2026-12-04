@@ -16,7 +16,8 @@
   <property name="styleSheet">
    <string notr="true">QWidget {
     background-color: rgb(86, 86, 86);
-    font-family: Times New Roman;
+    color: white;
+    font-family: &quot;Times New Roman&quot;;
     font-size: 14px;
 }
 
@@ -31,51 +32,81 @@ QPushButton:hover {
     background-color: #005a9e;
 }
 
-QPushButton:disabled {
+#pushButton_6, #pushButton_7 {
+    background-color: rgb(140, 148, 255);
+}
+
+#pushButton_6:hover, #pushButton_7:hover {
+    background-color: rgb(110, 118, 225);
+}
+
+#pushButton {
+    background-color: red;
+}
+
+#pushButton:hover {
+    background-color: darkred;
+}
+
+#pushButton_2 {
+    background-color: green;
+}
+
+#pushButton_2:hover {
+    background-color: darkgreen;
+}
+
+QPushButton:disabled, #pushButton:disabled, #pushButton_2:disabled {
     background-color: #cccccc;
+    color: #666666;
 }
 
 QTableWidget {
     background-color: rgb(86, 86, 86);
+    color: white;
 }
 </string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
     <item>
+     <widget class="QPushButton" name="pushButton_4">
+      <property name="text">
+       <string>История входа на парковку</string>
+      </property>
+     </widget>
+    </item>
+    <item>
      <widget class="QPushButton" name="pushButton_5">
       <property name="text">
-       <string>Подключить</string>
+       <string>Обновить случайные данные</string>
       </property>
      </widget>
     </item>
     <item>
      <widget class="QPushButton" name="pushButton_3">
       <property name="text">
-       <string>Количество свободных мест</string>
+       <string>Свободные места на парковке</string>
       </property>
      </widget>
     </item>
     <item>
-     <widget class="QPushButton" name="pushButton">
-      <property name="text">
-       <string>Запретить</string>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QPushButton" name="pushButton_2">
-      <property name="text">
-       <string>Разрешить</string>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QPushButton" name="pushButton_4">
-      <property name="text">
-       <string>История входа на парковку</string>
-      </property>
-     </widget>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <widget class="QPushButton" name="pushButton_2">
+        <property name="text">
+         <string>Открыть шлагбаум</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="pushButton">
+        <property name="text">
+         <string>Закрыть шлагбаум</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
     </item>
     <item>
      <widget class="QTableWidget" name="tableWidget"/>
@@ -102,17 +133,20 @@ QTableWidget {
      </widget>
     </item>
     <item>
-     <widget class="QPushButton" name="pushButton_7">
-      <property name="text">
-       <string>Ручной режим</string>
+     <widget class="QSplitter" name="splitter">
+      <property name="orientation">
+       <enum>Qt::Orientation::Horizontal</enum>
       </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QPushButton" name="pushButton_6">
-      <property name="text">
-       <string>Авто-режим</string>
-      </property>
+      <widget class="QPushButton" name="pushButton_7">
+       <property name="text">
+        <string>Ручной режим</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_6">
+       <property name="text">
+        <string>Авто-режим</string>
+       </property>
+      </widget>
      </widget>
     </item>
    </layout>

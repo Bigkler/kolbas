@@ -15,8 +15,6 @@ class MyForm(QMainWindow, khasan.Ui_MainWindow):
         self.init_db()
         self.fill_random()
         self.update_ui()
-
-        self.pushButton_5.setText("Обновить случайные данные")
         self.pushButton_5.clicked.connect(self.regen)
         self.pushButton_3.clicked.connect(self.show_spots)
         self.pushButton_4.clicked.connect(self.show_logs)

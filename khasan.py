@@ -15,7 +15,8 @@ class Ui_MainWindow(object):
         MainWindow.resize(685, 552)
         MainWindow.setStyleSheet("QWidget {\n"
 "    background-color: rgb(86, 86, 86);\n"
-"    font-family: Times New Roman;\n"
+"    color: white;\n"
+"    font-family: \"Times New Roman\";\n"
 "    font-size: 14px;\n"
 "}\n"
 "\n"
@@ -30,33 +31,62 @@ class Ui_MainWindow(object):
 "    background-color: #005a9e;\n"
 "}\n"
 "\n"
-"QPushButton:disabled {\n"
+"#pushButton_6, #pushButton_7 {\n"
+"    background-color: rgb(140, 148, 255);\n"
+"}\n"
+"\n"
+"#pushButton_6:hover, #pushButton_7:hover {\n"
+"    background-color: rgb(110, 118, 225);\n"
+"}\n"
+"\n"
+"#pushButton {\n"
+"    background-color: red;\n"
+"}\n"
+"\n"
+"#pushButton:hover {\n"
+"    background-color: darkred;\n"
+"}\n"
+"\n"
+"#pushButton_2 {\n"
+"    background-color: green;\n"
+"}\n"
+"\n"
+"#pushButton_2:hover {\n"
+"    background-color: darkgreen;\n"
+"}\n"
+"\n"
+"QPushButton:disabled, #pushButton:disabled, #pushButton_2:disabled {\n"
 "    background-color: #cccccc;\n"
+"    color: #666666;\n"
 "}\n"
 "\n"
 "QTableWidget {\n"
 "    background-color: rgb(86, 86, 86);\n"
+"    color: white;\n"
 "}\n"
 "")
         self.centralwidget = QtWidgets.QWidget(parent=MainWindow)
         self.centralwidget.setObjectName("centralwidget")
         self.verticalLayout = QtWidgets.QVBoxLayout(self.centralwidget)
         self.verticalLayout.setObjectName("verticalLayout")
+        self.pushButton_4 = QtWidgets.QPushButton(parent=self.centralwidget)
+        self.pushButton_4.setObjectName("pushButton_4")
+        self.verticalLayout.addWidget(self.pushButton_4)
         self.pushButton_5 = QtWidgets.QPushButton(parent=self.centralwidget)
         self.pushButton_5.setObjectName("pushButton_5")
         self.verticalLayout.addWidget(self.pushButton_5)
         self.pushButton_3 = QtWidgets.QPushButton(parent=self.centralwidget)
         self.pushButton_3.setObjectName("pushButton_3")
         self.verticalLayout.addWidget(self.pushButton_3)
-        self.pushButton = QtWidgets.QPushButton(parent=self.centralwidget)
-        self.pushButton.setObjectName("pushButton")
-        self.verticalLayout.addWidget(self.pushButton)
+        self.horizontalLayout = QtWidgets.QHBoxLayout()
+        self.horizontalLayout.setObjectName("horizontalLayout")
         self.pushButton_2 = QtWidgets.QPushButton(parent=self.centralwidget)
         self.pushButton_2.setObjectName("pushButton_2")
-        self.verticalLayout.addWidget(self.pushButton_2)
-        self.pushButton_4 = QtWidgets.QPushButton(parent=self.centralwidget)
-        self.pushButton_4.setObjectName("pushButton_4")
-        self.verticalLayout.addWidget(self.pushButton_4)
+        self.horizontalLayout.addWidget(self.pushButton_2)
+        self.pushButton = QtWidgets.QPushButton(parent=self.centralwidget)
+        self.pushButton.setObjectName("pushButton")
+        self.horizontalLayout.addWidget(self.pushButton)
+        self.verticalLayout.addLayout(self.horizontalLayout)
         self.tableWidget = QtWidgets.QTableWidget(parent=self.centralwidget)
         self.tableWidget.setObjectName("tableWidget")
         self.tableWidget.setColumnCount(0)
@@ -71,12 +101,14 @@ class Ui_MainWindow(object):
         self.label_2 = QtWidgets.QLabel(parent=self.centralwidget)
         self.label_2.setObjectName("label_2")
         self.verticalLayout.addWidget(self.label_2)
-        self.pushButton_7 = QtWidgets.QPushButton(parent=self.centralwidget)
+        self.splitter = QtWidgets.QSplitter(parent=self.centralwidget)
+        self.splitter.setOrientation(QtCore.Qt.Orientation.Horizontal)
+        self.splitter.setObjectName("splitter")
+        self.pushButton_7 = QtWidgets.QPushButton(parent=self.splitter)
         self.pushButton_7.setObjectName("pushButton_7")
-        self.verticalLayout.addWidget(self.pushButton_7)
-        self.pushButton_6 = QtWidgets.QPushButton(parent=self.centralwidget)
+        self.pushButton_6 = QtWidgets.QPushButton(parent=self.splitter)
         self.pushButton_6.setObjectName("pushButton_6")
-        self.verticalLayout.addWidget(self.pushButton_6)
+        self.verticalLayout.addWidget(self.splitter)
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(parent=MainWindow)
         self.menubar.setGeometry(QtCore.QRect(0, 0, 685, 33))
@@ -95,11 +127,11 @@ class Ui_MainWindow(object):
     def retranslateUi(self, MainWindow):
         _translate = QtCore.QCoreApplication.translate
         MainWindow.setWindowTitle(_translate("MainWindow", "Хасанзянов И.А."))
-        self.pushButton_5.setText(_translate("MainWindow", "Подключить"))
-        self.pushButton_3.setText(_translate("MainWindow", "Количество свободных мест"))
-        self.pushButton.setText(_translate("MainWindow", "Запретить"))
-        self.pushButton_2.setText(_translate("MainWindow", "Разрешить"))
         self.pushButton_4.setText(_translate("MainWindow", "История входа на парковку"))
+        self.pushButton_5.setText(_translate("MainWindow", "Обновить случайные данные"))
+        self.pushButton_3.setText(_translate("MainWindow", "Свободные места на парковке"))
+        self.pushButton_2.setText(_translate("MainWindow", "Открыть шлагбаум"))
+        self.pushButton.setText(_translate("MainWindow", "Закрыть шлагбаум"))
         self.label.setText(_translate("MainWindow", "Свободных мест:"))
         self.label_3.setText(_translate("MainWindow", "Шлагбаум: "))
         self.label_2.setText(_translate("MainWindow", "Вход:"))
