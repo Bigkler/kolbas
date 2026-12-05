@@ -1,6 +1,6 @@
 import sys, random, sqlite3
 from datetime import datetime
-from PyQt6.QtWidgets import QApplication, QMainWindow, QTableWidgetItem, QHeaderView
+from PyQt6.QtWidgets import QApplication, QMainWindow, QTableWidgetItem, QHeaderView, QRadioButton
 import khasan
 
 
@@ -10,17 +10,24 @@ class MyForm(QMainWindow, khasan.Ui_MainWindow):
         self.setupUi(self)
         self.tableWidget.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
 
+        self.is_auto = True
+
+        self.radioButton.setText("Машина въезжает")
+        self.radioButton_exit = QRadioButton("Машина выезжает")
+        self.horizontalLayout.insertWidget(1, self.radioButton_exit)
+
+        self.radioButton.clicked.connect(self.car_enter)
+        self.radioButton_exit.clicked.connect(self.car_exit)
+
         self.conn = sqlite3.connect("parking.db")
         self.cur = self.conn.cursor()
         self.init_db()
         self.fill_random()
-        self.update_ui()
-        self.pushButton_5.clicked.connect(self.regen)
+
         self.pushButton_3.clicked.connect(self.show_spots)
         self.pushButton_4.clicked.connect(self.show_logs)
         self.pushButton_6.clicked.connect(self.enable_auto)
         self.pushButton_7.clicked.connect(self.enable_mn)
-        self.pushButton_2.clicked.connect(self.allow_entry)
         self.pushButton.clicked.connect(self.deny_entry)
 
         self.set_mode(True)
@@ -49,18 +56,23 @@ class MyForm(QMainWindow, khasan.Ui_MainWindow):
                               random.choice(["Въезд", "Выезд", "Отказ"])))
         self.conn.commit()
 
-    def regen(self):
-        self.fill_random()
-        self.update_ui()
-        self.show_logs()
-
     def update_ui(self):
         self.cur.execute("SELECT COUNT(*) FROM spots WHERE busy = 0")
         free = self.cur.fetchone()[0]
         self.label.setText(f"Свободных мест: {free} из 10")
         self.label_2.setText("Вход: Разрешен" if free > 0 else "Вход: Запрещен")
 
-    def allow_entry(self):
+        if free == 0:
+            self.radioButton.setEnabled(False)
+            self.radioButton.setText("Машина въезжает (Мест нет)")
+            self.radioButton.setAutoExclusive(False)
+            self.radioButton.setChecked(False)
+            self.radioButton.setAutoExclusive(True)
+        else:
+            self.radioButton.setText("Машина въезжает")
+            self.radioButton.setEnabled(not self.is_auto)
+
+    def car_enter(self):
         self.cur.execute("SELECT id FROM spots WHERE busy = 0 LIMIT 1")
         spot = self.cur.fetchone()
         if spot:
@@ -68,11 +80,33 @@ class MyForm(QMainWindow, khasan.Ui_MainWindow):
             self.cur.execute("INSERT INTO logs (time, spot_id, event) VALUES (?, ?, ?)",
                              (datetime.now().strftime("%H:%M:%S"), spot[0], "Въезд разрешен"))
             self.conn.commit()
-            self.label_3.setText("Шлагбаум: Открыт")
+            self.label_3.setText("Шлагбаум: Открыт (Въезд)")
             self.update_ui()
             self.show_logs()
+        else:
+            self.label_3.setText("Шлагбаум: Закрыт (Мест нет)")
+            self.update_ui()
+
+    def car_exit(self):
+        self.cur.execute("SELECT id FROM spots WHERE busy = 1 LIMIT 1")
+        spot = self.cur.fetchone()
+        if spot:
+            self.cur.execute("UPDATE spots SET busy = 0 WHERE id = ?", (spot[0],))
+            self.cur.execute("INSERT INTO logs (time, spot_id, event) VALUES (?, ?, ?)",
+                             (datetime.now().strftime("%H:%M:%S"), spot[0], "Выезд"))
+            self.conn.commit()
+            self.label_3.setText("Шлагбаум: Открыт (Выезд)")
+            self.update_ui()
+            self.show_logs()
+        else:
+            self.label_3.setText("Шлагбаум: Закрыт (Парковка пуста)")
 
     def deny_entry(self):
+        for rb in (self.radioButton, self.radioButton_exit):
+            rb.setAutoExclusive(False)
+            rb.setChecked(False)
+            rb.setAutoExclusive(True)
+
         self.label_3.setText("Шлагбаум: Закрыт")
         self.cur.execute("INSERT INTO logs (time, spot_id, event) VALUES (?, ?, ?)",
                          (datetime.now().strftime("%H:%M:%S"), random.randint(1, 10), "Въезд запрещен"))
@@ -101,8 +135,10 @@ class MyForm(QMainWindow, khasan.Ui_MainWindow):
                 self.tableWidget.setItem(r, c, QTableWidgetItem(str(val)))
 
     def set_mode(self, auto):
-        self.pushButton_2.setEnabled(not auto)
+        self.is_auto = auto
+        self.radioButton_exit.setEnabled(not auto)
         self.pushButton.setEnabled(not auto)
+        self.update_ui()
 
 
 app = QApplication(sys.argv)

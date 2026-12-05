@@ -48,52 +48,58 @@ QPushButton:hover {
     background-color: darkred;
 }
 
-#pushButton_2 {
-    background-color: green;
-}
-
-#pushButton_2:hover {
-    background-color: darkgreen;
-}
-
-QPushButton:disabled, #pushButton:disabled, #pushButton_2:disabled {
+QPushButton:disabled, #pushButton:disabled {
     background-color: #cccccc;
     color: #666666;
+}
+
+QRadioButton {
+    color: white;
+    spacing: 8px;
+}
+
+QRadioButton:disabled {
+    color: #999999;
 }
 
 QTableWidget {
     background-color: rgb(86, 86, 86);
     color: white;
+    gridline-color: #777777;
+}
+
+QHeaderView::section {
+    background-color: rgb(65, 65, 65);
+    color: white;
+    padding: 4px;
+    border: 1px solid #777777;
 }
 </string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
     <item>
-     <widget class="QPushButton" name="pushButton_4">
-      <property name="text">
-       <string>История входа на парковку</string>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QPushButton" name="pushButton_5">
-      <property name="text">
-       <string>Обновить случайные данные</string>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QPushButton" name="pushButton_3">
-      <property name="text">
-       <string>Свободные места на парковке</string>
-      </property>
-     </widget>
+     <layout class="QHBoxLayout" name="horizontalLayout_2">
+      <item>
+       <widget class="QPushButton" name="pushButton_3">
+        <property name="text">
+         <string>Свободные места на парковке</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="pushButton_4">
+        <property name="text">
+         <string>История входа на парковку</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
     </item>
     <item>
      <layout class="QHBoxLayout" name="horizontalLayout">
       <item>
-       <widget class="QPushButton" name="pushButton_2">
+       <widget class="QRadioButton" name="radioButton">
         <property name="text">
          <string>Открыть шлагбаум</string>
         </property>
@@ -121,7 +127,7 @@ QTableWidget {
     <item>
      <widget class="QLabel" name="label_3">
       <property name="text">
-       <string>Шлагбаум: </string>
+       <string>Шлагбаум: Закрыт</string>
       </property>
      </widget>
     </item>

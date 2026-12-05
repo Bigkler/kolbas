@@ -47,42 +47,51 @@ class Ui_MainWindow(object):
 "    background-color: darkred;\n"
 "}\n"
 "\n"
-"#pushButton_2 {\n"
-"    background-color: green;\n"
-"}\n"
-"\n"
-"#pushButton_2:hover {\n"
-"    background-color: darkgreen;\n"
-"}\n"
-"\n"
-"QPushButton:disabled, #pushButton:disabled, #pushButton_2:disabled {\n"
+"QPushButton:disabled, #pushButton:disabled {\n"
 "    background-color: #cccccc;\n"
 "    color: #666666;\n"
+"}\n"
+"\n"
+"QRadioButton {\n"
+"    color: white;\n"
+"    spacing: 8px;\n"
+"}\n"
+"\n"
+"QRadioButton:disabled {\n"
+"    color: #999999;\n"
 "}\n"
 "\n"
 "QTableWidget {\n"
 "    background-color: rgb(86, 86, 86);\n"
 "    color: white;\n"
+"    gridline-color: #777777;\n"
+"}\n"
+"\n"
+"QHeaderView::section {\n"
+"    background-color: rgb(65, 65, 65);\n"
+"    color: white;\n"
+"    padding: 4px;\n"
+"    border: 1px solid #777777;\n"
 "}\n"
 "")
         self.centralwidget = QtWidgets.QWidget(parent=MainWindow)
         self.centralwidget.setObjectName("centralwidget")
         self.verticalLayout = QtWidgets.QVBoxLayout(self.centralwidget)
         self.verticalLayout.setObjectName("verticalLayout")
-        self.pushButton_4 = QtWidgets.QPushButton(parent=self.centralwidget)
-        self.pushButton_4.setObjectName("pushButton_4")
-        self.verticalLayout.addWidget(self.pushButton_4)
-        self.pushButton_5 = QtWidgets.QPushButton(parent=self.centralwidget)
-        self.pushButton_5.setObjectName("pushButton_5")
-        self.verticalLayout.addWidget(self.pushButton_5)
+        self.horizontalLayout_2 = QtWidgets.QHBoxLayout()
+        self.horizontalLayout_2.setObjectName("horizontalLayout_2")
         self.pushButton_3 = QtWidgets.QPushButton(parent=self.centralwidget)
         self.pushButton_3.setObjectName("pushButton_3")
-        self.verticalLayout.addWidget(self.pushButton_3)
+        self.horizontalLayout_2.addWidget(self.pushButton_3)
+        self.pushButton_4 = QtWidgets.QPushButton(parent=self.centralwidget)
+        self.pushButton_4.setObjectName("pushButton_4")
+        self.horizontalLayout_2.addWidget(self.pushButton_4)
+        self.verticalLayout.addLayout(self.horizontalLayout_2)
         self.horizontalLayout = QtWidgets.QHBoxLayout()
         self.horizontalLayout.setObjectName("horizontalLayout")
-        self.pushButton_2 = QtWidgets.QPushButton(parent=self.centralwidget)
-        self.pushButton_2.setObjectName("pushButton_2")
-        self.horizontalLayout.addWidget(self.pushButton_2)
+        self.radioButton = QtWidgets.QRadioButton(parent=self.centralwidget)
+        self.radioButton.setObjectName("radioButton")
+        self.horizontalLayout.addWidget(self.radioButton)
         self.pushButton = QtWidgets.QPushButton(parent=self.centralwidget)
         self.pushButton.setObjectName("pushButton")
         self.horizontalLayout.addWidget(self.pushButton)
@@ -127,13 +136,12 @@ class Ui_MainWindow(object):
     def retranslateUi(self, MainWindow):
         _translate = QtCore.QCoreApplication.translate
         MainWindow.setWindowTitle(_translate("MainWindow", "Хасанзянов И.А."))
-        self.pushButton_4.setText(_translate("MainWindow", "История входа на парковку"))
-        self.pushButton_5.setText(_translate("MainWindow", "Обновить случайные данные"))
         self.pushButton_3.setText(_translate("MainWindow", "Свободные места на парковке"))
-        self.pushButton_2.setText(_translate("MainWindow", "Открыть шлагбаум"))
+        self.pushButton_4.setText(_translate("MainWindow", "История входа на парковку"))
+        self.radioButton.setText(_translate("MainWindow", "Открыть шлагбаум"))
         self.pushButton.setText(_translate("MainWindow", "Закрыть шлагбаум"))
         self.label.setText(_translate("MainWindow", "Свободных мест:"))
-        self.label_3.setText(_translate("MainWindow", "Шлагбаум: "))
+        self.label_3.setText(_translate("MainWindow", "Шлагбаум: Закрыт"))
         self.label_2.setText(_translate("MainWindow", "Вход:"))
         self.pushButton_7.setText(_translate("MainWindow", "Ручной режим"))
         self.pushButton_6.setText(_translate("MainWindow", "Авто-режим"))
